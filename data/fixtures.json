@@ -681,9 +681,9 @@
       "is_home": true,
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "opponent": "Falkirk",
-      "score": "0-0",
+      "score": "2-1",
       "stage": "1st Phase",
-      "status": "MidEvent",
+      "status": "PostEvent",
       "time_tbc": false
     },
     {
@@ -781,7 +781,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-11-28T15:39:20.379536Z",
+  "generated_at": "2026-11-29T00:41:14.586027Z",
   "source_warnings": [],
   "tv_source_ok": true,
   "year": 2026
