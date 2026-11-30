@@ -688,7 +688,9 @@
     },
     {
       "away": "Dundee United",
-      "channels": [],
+      "channels": [
+        "RangersTV"
+      ],
       "competition": "Scottish Premiership",
       "home": "Rangers",
       "id": "s-2ihhuc9ugiobiheav56u1mwb8",
@@ -781,7 +783,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-11-29T00:41:14.586027Z",
+  "generated_at": "2026-11-30T19:27:10.687482Z",
   "source_warnings": [],
   "tv_source_ok": true,
   "year": 2026
