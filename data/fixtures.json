@@ -688,18 +688,16 @@
     },
     {
       "away": "Dundee United",
-      "channels": [
-        "RangersTV"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "home": "Rangers",
       "id": "s-2ihhuc9ugiobiheav56u1mwb8",
       "is_home": true,
       "kickoff_utc": "2026-12-02T19:45:00Z",
       "opponent": "Dundee United",
-      "score": null,
+      "score": "3-0",
       "stage": "1st Phase",
-      "status": "PreEvent",
+      "status": "PostEvent",
       "time_tbc": false
     },
     {
@@ -783,7 +781,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-11-30T19:27:10.687482Z",
+  "generated_at": "2026-12-03T07:43:25.381001Z",
   "source_warnings": [],
   "tv_source_ok": true,
   "year": 2026
