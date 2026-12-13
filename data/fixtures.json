@@ -716,18 +716,16 @@
     },
     {
       "away": "Rangers",
-      "channels": [
-        "Premier Sports 1"
-      ],
+      "channels": [],
       "competition": "League Cup",
       "home": "Hibernian",
       "id": "s-ckdy8r6415j87cximlkogp1xw",
       "is_home": false,
       "kickoff_utc": "2026-12-13T15:00:00Z",
       "opponent": "Hibernian",
-      "score": null,
+      "score": "1-3",
       "stage": "Final",
-      "status": "PreEvent",
+      "status": "PostEvent",
       "time_tbc": false
     },
     {
@@ -778,7 +776,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-12-12T22:25:17.631687Z",
+  "generated_at": "2026-12-13T21:52:59.188334Z",
   "source_warnings": [],
   "tv_source_ok": true,
   "year": 2026
