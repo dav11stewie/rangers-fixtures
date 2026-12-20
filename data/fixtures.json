@@ -740,9 +740,9 @@
       "is_home": true,
       "kickoff_utc": "2026-12-20T14:30:00Z",
       "opponent": "Heart of Midlothian",
-      "score": null,
+      "score": "4-1",
       "stage": "1st Phase",
-      "status": "PreEvent",
+      "status": "PostEvent",
       "time_tbc": false
     },
     {
@@ -776,7 +776,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-12-19T12:26:58.895945Z",
+  "generated_at": "2026-12-20T17:49:54.752843Z",
   "source_warnings": [],
   "tv_source_ok": true,
   "year": 2026
