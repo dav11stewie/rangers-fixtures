@@ -730,10 +730,7 @@
     },
     {
       "away": "Heart of Midlothian",
-      "channels": [
-        "Sky Sports Football",
-        "Sky Sports Ultra HDR"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "home": "Rangers",
       "id": "s-2oq52ioqo6c2q5mbhn12ay9ec",
@@ -747,9 +744,7 @@
     },
     {
       "away": "Rangers",
-      "channels": [
-        "Premier Sports 1"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "home": "Kilmarnock",
       "id": "s-2qsiaus69efotjvm73c2vrdw4",
@@ -776,7 +771,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-12-20T17:49:54.752843Z",
+  "generated_at": "2026-12-20T22:32:10.498861Z",
   "source_warnings": [],
   "tv_source_ok": true,
   "year": 2026
