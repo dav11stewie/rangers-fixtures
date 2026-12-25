@@ -744,9 +744,7 @@
     },
     {
       "away": "Rangers",
-      "channels": [
-        "Premier Sports 1"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "home": "Kilmarnock",
       "id": "s-2qsiaus69efotjvm73c2vrdw4",
@@ -773,7 +771,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-12-21T15:42:22.018767Z",
+  "generated_at": "2026-12-25T13:59:35.237459Z",
   "source_warnings": [],
   "tv_source_ok": true,
   "year": 2026
