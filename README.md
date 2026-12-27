@@ -5,6 +5,9 @@ season, with UK TV channel info where known. Installs to your iPhone home
 screen like a native app.
 
 - **Fixtures** come from BBC Sport (all competitions, whole season).
+- **Goals and assists** for finished games, the **league table** and the
+  **top scorers** also come from BBC Sport. Tap a finished game to see its
+  goals; use the menu (top right) for the tables.
 - **TV channels** come from [live-footballontv.com](https://www.live-footballontv.com/rangers-on-tv.html)
   (only covers currently-known upcoming televised games).
 - A GitHub Actions robot re-runs the scraper 3x a day and commits any
@@ -140,7 +143,8 @@ already have valid certificates, so the scheduled job is unaffected.
 scripts/update_fixtures.py   -- fetches + merges fixture & TV data
         │
         ▼
-data/fixtures.json           -- the only file the frontend reads
+data/fixtures.json           -- fixtures, results, goals and assists
+data/league.json             -- league table and top scorers
         │
         ▼
 index.html / app.js / styles.css   -- renders the fixture list
@@ -154,11 +158,17 @@ manifest.webmanifest / sw.js       -- makes it installable + offline-capable
 2. Pulls current UK TV channel listings from live-footballontv.com.
 3. Matches them up by date + opponent name (handling spelling differences
    like "St. Mirren" vs "St Mirren", or accented names like "Białystok").
-4. Writes `data/fixtures.json`. Refuses to overwrite good data with an
+4. Looks up assists for finished games (once per game, plus re-checks for
+   three days in case BBC corrects them).
+5. Writes `data/league.json` with the Premiership table and top scorers.
+6. Writes `data/fixtures.json`. Refuses to overwrite good data with an
    empty/partial result if either site fails.
 
 `.github/workflows/update-fixtures.yml` runs that script 3x/day and commits
-`data/fixtures.json` if it changed.
+the `data/` files if they changed.
+
+If you change `index.html`, `app.js`, `styles.css` or the icons, bump
+`CACHE_VERSION` in `sw.js` so installed phones pick up the new version.
 
 ## If something breaks
 

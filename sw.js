@@ -1,8 +1,11 @@
 // Minimal service worker: cache the app shell for offline use, and serve
-// data/fixtures.json network-first (so it's always current online, and
-// falls back to the last-cached copy when offline).
+// data/*.json network-first (so it's always current online, and falls back
+// to the last-cached copy when offline).
+//
+// Bump CACHE_VERSION whenever any file in SHELL_FILES changes, or installed
+// phones will keep running the old version.
 
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v3";
 const SHELL_CACHE = `rangers-shell-${CACHE_VERSION}`;
 const DATA_CACHE = `rangers-data-${CACHE_VERSION}`;
 
@@ -19,7 +22,11 @@ const SHELL_FILES = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_FILES)).then(() => self.skipWaiting())
+    caches
+      .open(SHELL_CACHE)
+      // "reload" skips the browser's own cache, which could hold old files.
+      .then((cache) => cache.addAll(SHELL_FILES.map((f) => new Request(f, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -41,7 +48,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
-  if (url.pathname.endsWith("data/fixtures.json")) {
+  if (/\/data\/[^/]+\.json$/.test(url.pathname)) {
     event.respondWith(networkFirst(event.request));
     return;
   }

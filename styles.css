@@ -11,6 +11,7 @@
   --success: #2fae6b;
   --warn: #d8a12a;
   --radius: 14px;
+  --header-height: 82px; /* kept up to date by app.js */
 }
 
 @media (prefers-color-scheme: light) {
@@ -41,7 +42,21 @@ body {
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -63,6 +78,62 @@ body {
   color: var(--text-dim);
 }
 
+/* Menu */
+.menu-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.menu-button span {
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% - 6px);
+  right: 20px;
+  min-width: 200px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.menu a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu a:hover { background: var(--surface-2); }
+
+.menu a[aria-current="page"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
 main {
   max-width: 720px;
   margin: 0 auto;
@@ -82,7 +153,6 @@ main {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
   border-radius: var(--radius);
   padding: 20px;
-  margin: 12px 0 24px;
   color: #fff;
   box-shadow: 0 8px 24px rgba(27, 77, 203, 0.35);
 }
@@ -122,7 +192,7 @@ main {
 
 .month-heading {
   position: sticky;
-  top: 68px;
+  top: var(--header-height);
   z-index: 5;
   margin: 0 0 10px;
   padding: 6px 0;
@@ -141,21 +211,187 @@ main {
 }
 
 .fixture-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+}
+
+/* Leave room for the sticky header and month heading when scrolled to. */
+#current-game {
+  scroll-margin-top: calc(var(--header-height) + 37px);
+}
+
+.fixture-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
   padding: 12px 14px;
 }
 
-.fixture-card.past {
+button.fixture-row {
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fixture-card.past .fixture-row {
   opacity: 0.6;
 }
 
-.fixture-card.next {
-  display: none; /* shown only in hero */
+.fixture-card.open .fixture-row {
+  opacity: 1;
+}
+
+.chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 2px 0 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.open .chevron {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+/* Goals, shown when a finished game is tapped */
+.goal-details {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.goal-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.goal-team h3 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.goal-team ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goal-team li {
+  display: flex;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.goal-team li + li { margin-top: 8px; }
+
+.goal-minute {
+  flex: none;
+  min-width: 26px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-who {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.goal-scorer {
+  display: block;
+  font-weight: 600;
+}
+
+.goal-assist {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.goal-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.goal-teams + .goal-note { margin-top: 12px; }
+
+/* League table and top scorers */
+.table-heading {
+  margin: 20px 0 10px;
+  font-size: 0.95rem;
+}
+
+.stats-table {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 11px 5px;
+  text-align: center;
+}
+
+.stats-table th {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.stats-table abbr { text-decoration: none; }
+
+.stats-table tbody td { border-top: 1px solid var(--border); }
+
+.stats-table .rank {
+  width: 34px;
+  padding-left: 10px;
+  color: var(--text-dim);
+}
+
+.stats-table .name {
+  text-align: left;
+  font-weight: 600;
+}
+
+.stats-table .main-stat {
+  padding-right: 14px;
+  font-weight: 800;
+}
+
+.stats-table .rangers td {
+  background: var(--accent);
+  color: #fff;
+}
+
+.player span { display: block; }
+
+.player-team {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.rangers .player-team { color: inherit; }
+
+@media (max-width: 699px) {
+  .wide-only { display: none; }
 }
 
 .fixture-date-col {
@@ -179,16 +415,15 @@ main {
 }
 
 .fixture-main {
+  display: block;
   flex: 1;
   min-width: 0;
 }
 
 .fixture-main .matchup {
+  display: block;
   font-weight: 600;
   font-size: 0.98rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .fixture-main .sub {
@@ -205,7 +440,7 @@ main {
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
-  min-width: 90px;
+  max-width: 45%; /* so channel names never squeeze out the teams */
 }
 
 .kickoff-time {
@@ -238,6 +473,11 @@ main {
   background: transparent;
   border: 1px dashed var(--border);
   color: var(--text-dim);
+}
+
+.next-game .chip.tbc {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
 }
 
 .chip.postponed {
@@ -274,5 +514,9 @@ main {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    align-items: start;
+  }
+  .fixture-list .next-game {
+    grid-column: 1 / -1;
   }
 }

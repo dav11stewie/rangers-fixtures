@@ -1,9 +1,11 @@
 {
   "fixtures": [
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [],
       "competition": "Club Friendlies",
+      "goals": null,
       "home": "Sparta Prague",
       "id": "s-bh1hh9wi3ll116h0ftquoanmc",
       "is_home": false,
@@ -15,9 +17,14 @@
       "time_tbc": true
     },
     {
+      "assists_known": false,
       "away": "Saint-Étienne",
       "channels": [],
       "competition": "Club Friendlies",
+      "goals": {
+        "away": [],
+        "home": []
+      },
       "home": "Rangers",
       "id": "s-828b38atci6gsk6npvwguurro",
       "is_home": true,
@@ -29,9 +36,14 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "West Ham United",
       "channels": [],
       "competition": "Club Friendlies",
+      "goals": {
+        "away": [],
+        "home": []
+      },
       "home": "Rangers",
       "id": "s-8hbzo2o5w769dlnm4n4u6cc2c",
       "is_home": true,
@@ -43,9 +55,28 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "56'",
+            "player": "T. Aasgaard",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": "J. Randall",
+            "minute": "38'",
+            "player": "L. Rose",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Dundee United",
       "id": "s-1le08ru42lcm2zy9woift2j2s",
       "is_home": false,
@@ -57,9 +88,34 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "UEFA Europa League",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "4'",
+            "player": "Guilherme Montóia",
+            "type": "Own Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": null,
+            "minute": "13'",
+            "player": "E. Fernandez",
+            "type": "Own Goal"
+          },
+          {
+            "assist": null,
+            "minute": "21'",
+            "player": "K. Szmyt",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Jagiellonia Białystok",
       "id": "s-9mxyrqtdxj3znr6w8uewk8vmc",
       "is_home": false,
@@ -71,9 +127,34 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Hibernian",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "12'",
+            "player": "J. Campbell",
+            "type": "Penalty"
+          },
+          {
+            "assist": "N. Lowe",
+            "minute": "90'+3",
+            "player": "C. Wright",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": null,
+            "minute": "85'",
+            "player": "M. Chaiwa",
+            "type": "Own Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-1ppkucs18o4v0i23x753yk8ic",
       "is_home": true,
@@ -85,9 +166,28 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Jagiellonia Białystok",
       "channels": [],
       "competition": "UEFA Europa League",
+      "goals": {
+        "away": [
+          {
+            "assist": "A. Klynge",
+            "minute": "65'",
+            "player": "N. Prelec",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": null,
+            "minute": "19'",
+            "player": "L. Shankland",
+            "type": "Penalty"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-933wmdxldfbmzvdf1sb50fac4",
       "is_home": true,
@@ -99,9 +199,52 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "St. Mirren",
       "channels": [],
       "competition": "League Cup",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "30'",
+            "player": "C. Mochrie",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": "D. Gassama",
+            "minute": "9'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          },
+          {
+            "assist": "D. Yokota",
+            "minute": "18'",
+            "player": "V. Dragojević",
+            "type": "Goal"
+          },
+          {
+            "assist": "J. Penrice",
+            "minute": "52'",
+            "player": "D. Gassama",
+            "type": "Goal"
+          },
+          {
+            "assist": "R. Naderi",
+            "minute": "54'",
+            "player": "J. Penrice",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "74'",
+            "player": "R. McCausland",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-29p2p64cy2fmvztcw2owvhy50",
       "is_home": true,
@@ -113,9 +256,21 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Jablonec",
       "channels": [],
       "competition": "UEFA Conference League",
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": "D. Yokota",
+            "minute": "50'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-e8kxl5ysk4lqh60415f3se4gk",
       "is_home": true,
@@ -127,9 +282,21 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "UEFA Conference League",
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": null,
+            "minute": "73'",
+            "player": "V. Tchanturishvili",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Jablonec",
       "id": "s-eg4s1s0td2nhklyvti0d9a8es",
       "is_home": false,
@@ -141,9 +308,21 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "69'",
+            "player": "L. Shankland",
+            "type": "Penalty"
+          }
+        ],
+        "home": []
+      },
       "home": "Aberdeen",
       "id": "s-1s4yumiiqclxwdrmwkf61oe1g",
       "is_home": false,
@@ -155,9 +334,34 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": "D. Gassama",
+            "minute": "8'",
+            "player": "L. Shankland",
+            "type": "Goal"
+          },
+          {
+            "assist": "R. McCrorie",
+            "minute": "79'",
+            "player": "L. Shankland",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": null,
+            "minute": "44'",
+            "player": "K. Nedeljković",
+            "type": "Own Goal"
+          }
+        ]
+      },
       "home": "Falkirk",
       "id": "s-1uwxag2n1rl5i4u3a0x3ca68k",
       "is_home": false,
@@ -169,9 +373,21 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Motherwell",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": null,
+            "minute": "12'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-1xbys6yoi4hyuwmtix1rhrcpg",
       "is_home": true,
@@ -183,9 +399,21 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "St. Mirren",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": "R. Naderi",
+            "minute": "90'+1",
+            "player": "B. Miovski",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-1rg1ntpyrvba90csaxkfqehhw",
       "is_home": true,
@@ -197,9 +425,33 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Celtic",
       "channels": [],
       "competition": "League Cup",
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": "K. Kelsy",
+            "minute": "23'",
+            "player": "D. Neil",
+            "type": "Goal"
+          },
+          {
+            "assist": "R. Naderi",
+            "minute": "59'",
+            "player": "K. Kelsy",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "75'",
+            "player": "D. Neil",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-674k3tzafzq3yqpxfq04k1las",
       "is_home": true,
@@ -211,9 +463,21 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "33'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          }
+        ],
+        "home": []
+      },
       "home": "Celtic",
       "id": "s-203meden1m5vl1824gdzr7t3o",
       "is_home": false,
@@ -225,9 +489,40 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Kilmarnock",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": "J. Hugill",
+            "minute": "90'",
+            "player": "N. Cleșcenco",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": "J. Penrice",
+            "minute": "15'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "24'",
+            "player": "K. Kelsy",
+            "type": "Goal"
+          },
+          {
+            "assist": "D. Gassama",
+            "minute": "44'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-226294othn0n946j1ioxraqz8",
       "is_home": true,
@@ -239,9 +534,40 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "42'",
+            "player": "B. Bouanani",
+            "type": "Goal"
+          },
+          {
+            "assist": "D. Neil",
+            "minute": "60'",
+            "player": "N. Raskin",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": null,
+            "minute": "37'",
+            "player": "B. Fink",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "69'",
+            "player": "C. Jones",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Dundee",
       "id": "s-237dnfxz0ok673k44ym9zifis",
       "is_home": false,
@@ -253,9 +579,39 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "St. Johnstone",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": "R. Naderi",
+            "minute": "29'",
+            "player": "K. Kelsy",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "61'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "66'",
+            "player": "K. Kelsy",
+            "type": "Goal"
+          },
+          {
+            "assist": "D. Gassama",
+            "minute": "87'",
+            "player": "T. Chukwuani",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-25z1jsqpwjm4a9r71fm5snndg",
       "is_home": true,
@@ -267,9 +623,40 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": "R. Naderi",
+            "minute": "16'",
+            "player": "K. Kelsy",
+            "type": "Goal"
+          },
+          {
+            "assist": "B. Bouanani",
+            "minute": "89'",
+            "player": "O. Makhanya",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": "M. Fagan-Walcott",
+            "minute": "48'",
+            "player": "Cláudio Braga",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "57'",
+            "player": "C. Miller",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Heart of Midlothian",
       "id": "s-27pcd3gp42qvodkfm46uwcpw4",
       "is_home": false,
@@ -281,9 +668,21 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Aberdeen",
       "channels": [],
       "competition": "League Cup",
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": "J. Penrice",
+            "minute": "83'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-925pci2y1w6pa01a3dgut8is4",
       "is_home": true,
@@ -295,9 +694,27 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "18'",
+            "player": "R. Naderi",
+            "type": "Penalty"
+          },
+          {
+            "assist": null,
+            "minute": "61'",
+            "player": "D. Neil",
+            "type": "Goal"
+          }
+        ],
+        "home": []
+      },
       "home": "St. Mirren",
       "id": "s-2c7n1v1mavlh8868znxr24s9g",
       "is_home": false,
@@ -309,9 +726,34 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": "Kim Min-Su",
+            "minute": "8'",
+            "player": "E. Fernandez",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "88'",
+            "player": "M. Moormann",
+            "type": "Own Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": "T. Sparrow",
+            "minute": "21'",
+            "player": "J. Girdwood-Reich",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Motherwell",
       "id": "s-2enm6isg849gfaiysg7stlams",
       "is_home": false,
@@ -323,9 +765,46 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Aberdeen",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": "F. Marshall",
+            "minute": "30'",
+            "player": "B. Lyons",
+            "type": "Goal"
+          },
+          {
+            "assist": "A. Briedl",
+            "minute": "57'",
+            "player": "F. Marshall",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": null,
+            "minute": "46'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          },
+          {
+            "assist": "R. Naderi",
+            "minute": "47'",
+            "player": "D. Gassama",
+            "type": "Goal"
+          },
+          {
+            "assist": "D. Gassama",
+            "minute": "56'",
+            "player": "N. Raskin",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-2ah8iq89ollxlr0cbowv8b2ms",
       "is_home": true,
@@ -337,9 +816,34 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Falkirk",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "37'",
+            "player": "J. Murrell",
+            "type": "Penalty"
+          }
+        ],
+        "home": [
+          {
+            "assist": "B. Bouanani",
+            "minute": "85'",
+            "player": "K. Kelsy",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "90'+9",
+            "player": "R. Naderi",
+            "type": "Penalty"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-2gdovmtu6nkzf160sexdbclck",
       "is_home": true,
@@ -351,9 +855,33 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Dundee United",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": null,
+            "minute": "41'",
+            "player": "N. Raskin",
+            "type": "Goal"
+          },
+          {
+            "assist": "O. Makhanya",
+            "minute": "61'",
+            "player": "B. Bouanani",
+            "type": "Goal"
+          },
+          {
+            "assist": "T. Rommens",
+            "minute": "76'",
+            "player": "Kim Min-Su",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-2ihhuc9ugiobiheav56u1mwb8",
       "is_home": true,
@@ -365,9 +893,34 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "35'",
+            "player": "R. Naderi",
+            "type": "Penalty"
+          },
+          {
+            "assist": null,
+            "minute": "66'",
+            "player": "R. Naderi",
+            "type": "Penalty"
+          }
+        ],
+        "home": [
+          {
+            "assist": null,
+            "minute": "90'+6",
+            "player": "O. Elding",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Hibernian",
       "id": "s-2k7jx4rgv70g09gmfyzupwidw",
       "is_home": false,
@@ -379,9 +932,40 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "League Cup",
+      "goals": {
+        "away": [
+          {
+            "assist": "Kim Min-Su",
+            "minute": "9'",
+            "player": "D. Gassama",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "72'",
+            "player": "Kim Min-Su",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "86'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": "J. McGrath",
+            "minute": "31'",
+            "player": "C. Wright",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Hibernian",
       "id": "s-ckdy8r6415j87cximlkogp1xw",
       "is_home": false,
@@ -393,9 +977,46 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Heart of Midlothian",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": "R. Mato",
+            "minute": "77'",
+            "player": "M. Fagan-Walcott",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": null,
+            "minute": "14'",
+            "player": "M. Fagan-Walcott",
+            "type": "Own Goal"
+          },
+          {
+            "assist": "B. Bouanani",
+            "minute": "19'",
+            "player": "N. Raskin",
+            "type": "Goal"
+          },
+          {
+            "assist": "B. Bouanani",
+            "minute": "55'",
+            "player": "Kim Min-Su",
+            "type": "Goal"
+          },
+          {
+            "assist": "E. Fernandez",
+            "minute": "56'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-2oq52ioqo6c2q5mbhn12ay9ec",
       "is_home": true,
@@ -407,9 +1028,46 @@
       "time_tbc": false
     },
     {
+      "assists_known": true,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": {
+        "away": [
+          {
+            "assist": null,
+            "minute": "6'",
+            "player": "E. Fernandez",
+            "type": "Goal"
+          },
+          {
+            "assist": "N. Raskin",
+            "minute": "32'",
+            "player": "R. Naderi",
+            "type": "Goal"
+          },
+          {
+            "assist": null,
+            "minute": "56'",
+            "player": "C. McCarthy",
+            "type": "Own Goal"
+          },
+          {
+            "assist": "D. Gassama",
+            "minute": "70'",
+            "player": "Kim Min-Su",
+            "type": "Goal"
+          }
+        ],
+        "home": [
+          {
+            "assist": "R. Deas",
+            "minute": "75'",
+            "player": "G. Kiltie",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Kilmarnock",
       "id": "s-2qsiaus69efotjvm73c2vrdw4",
       "is_home": false,
@@ -421,9 +1079,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Dundee",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Rangers",
       "id": "s-2sunh9p9st2u5rc88um9jh444",
       "is_home": true,
@@ -435,6 +1095,7 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Celtic",
       "channels": [
         "Sky Sports Main Event",
@@ -442,6 +1103,7 @@
         "Sky Sports Ultra HDR"
       ],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Rangers",
       "id": "s-2ux11gynucfi2n6bg9459iu50",
       "is_home": true,
@@ -453,6 +1115,7 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [
         "Sky Sports Main Event",
@@ -460,6 +1123,7 @@
         "Sky Sports Ultra HDR"
       ],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Dundee United",
       "id": "s-2warx65nllm4xe1hlhg5508wk",
       "is_home": false,
@@ -471,11 +1135,13 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [
         "Sky Sports Football"
       ],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "St. Johnstone",
       "id": "s-2myzpm6qf07q494bczkoq02dw",
       "is_home": false,
@@ -487,11 +1153,13 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [
         "Premier Sports 1"
       ],
       "competition": "Scottish Cup",
+      "goals": null,
       "home": "Ross County",
       "id": "s-dgk9a3uwva0iuvl3o5id309as",
       "is_home": false,
@@ -503,9 +1171,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "St. Johnstone",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Rangers",
       "id": "s-2z2ddvndnb63tj1jjwryr8vtg",
       "is_home": true,
@@ -517,11 +1187,13 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [
         "Sky Sports Football"
       ],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Aberdeen",
       "id": "s-2zrhru0nk1mrfwtlf12x6dbmc",
       "is_home": false,
@@ -533,9 +1205,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Kilmarnock",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Rangers",
       "id": "s-3395slu5yolemq0tshhvgg7is",
       "is_home": true,
@@ -547,9 +1221,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Falkirk",
       "id": "s-34rik4o7c2crwbsmymr4g45qs",
       "is_home": false,
@@ -561,9 +1237,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "St. Mirren",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Rangers",
       "id": "s-37jzsb38j7va85v42w91lfyms",
       "is_home": true,
@@ -575,9 +1253,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Celtic",
       "id": "s-38lmri3sju7tzep9wk7qhl1xw",
       "is_home": false,
@@ -589,9 +1269,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Motherwell",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Rangers",
       "id": "s-3brz85ucx3xncg537s0dibevo",
       "is_home": true,
@@ -603,9 +1285,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Heart of Midlothian",
       "id": "s-3dizp2zaeh3tjnkyngl2b4kyc",
       "is_home": false,
@@ -617,9 +1301,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Hibernian",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Rangers",
       "id": "s-3fzm5qxbx0d86jqkl3ezhwcus",
       "is_home": true,
@@ -631,9 +1317,11 @@
       "time_tbc": false
     },
     {
+      "assists_known": false,
       "away": "Rangers",
       "channels": [],
       "competition": "Scottish Premiership",
+      "goals": null,
       "home": "Dundee",
       "id": "s-3hebvcr8tnms1g4e2bmmz6dqs",
       "is_home": false,
@@ -645,7 +1333,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-12-27T14:52:41.936424Z",
+  "generated_at": "2026-12-27T15:14:31.166382Z",
   "season": "2026/27",
   "source_warnings": [],
   "tv_source_ok": true

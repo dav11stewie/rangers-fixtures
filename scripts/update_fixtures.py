@@ -2,10 +2,13 @@
 """
 Fetch Glasgow Rangers FC fixtures for a season (July-June) from BBC Sport, merge in
 UK TV channel info from live-footballontv.com, and write data/fixtures.json.
+Also writes data/league.json (Scottish Premiership table and top scorers).
 
 Data sources (both scraped, not official APIs -- see README for risk notes):
   - BBC Sport's fixtures JSON endpoint: complete season, every competition,
-    but no broadcast info.
+    but no broadcast info. Includes goalscorers for finished games.
+  - BBC Sport's match-header endpoint: who assisted, one request per game.
+  - BBC Sport's league table and top scorers endpoints.
   - live-footballontv.com/rangers-on-tv.html: UK TV channels, but only for
     the handful of currently-known upcoming televised games.
 
@@ -39,7 +42,9 @@ USER_AGENT_HTML = (
 )
 
 BBC_TEAM_URN = "urn:bbc:sportsdata:football:team:rangers"
-BBC_API = "https://web-cdn.api.bbci.co.uk/wc-poll-data/container/sport-data-scores-fixtures"
+BBC_CONTAINERS = "https://web-cdn.api.bbci.co.uk/wc-poll-data/container"
+BBC_API = f"{BBC_CONTAINERS}/sport-data-scores-fixtures"
+BBC_LEAGUE_URN = "urn:bbc:sportsdata:football:tournament:scottish-premiership"
 TV_URL = "https://www.live-footballontv.com/rangers-on-tv.html"
 
 UK_TZ = ZoneInfo("Europe/London")
@@ -47,6 +52,11 @@ UK_TZ = ZoneInfo("Europe/London")
 SEASON_START_MONTH = 7  # July, so pre-season friendlies are included
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "fixtures.json"
+LEAGUE_PATH = DATA_PATH.with_name("league.json")
+
+# Assists are sometimes corrected after the final whistle, so keep re-checking
+# a game for this long before trusting the copy we already have.
+ASSIST_RECHECK = timedelta(days=3)
 
 # --- name normalisation -----------------------------------------------------
 
@@ -194,6 +204,33 @@ def season_months(season):
     ]
 
 
+def parse_goals(event):
+    """Goals for each side, in order: {"home": [...], "away": [...]}.
+
+    BBC lists an own goal under the side it counted for, not the scorer's own.
+    """
+    goals = {}
+    for side in ("home", "away"):
+        goals[side] = [
+            {
+                "player": scorer.get("playerName", ""),
+                "minute": (action.get("timeLabel") or {}).get("value", ""),
+                "type": action.get("type", "Goal"),
+                "assist": None,
+            }
+            for scorer in event.get(side, {}).get("actions") or []
+            if scorer.get("actionType") == "goal"
+            for action in scorer.get("actions") or []
+        ]
+        goals[side].sort(key=lambda g: minute_key(g["minute"]))
+    return goals
+
+
+def minute_key(minute):
+    """Sortable form of a match minute: "45'+2" -> [45, 2]."""
+    return [int(n) for n in re.findall(r"\d+", minute)]
+
+
 def fetch_all_bbc_fixtures(season, verbose=False):
     events_by_id = {}
     warnings = []
@@ -254,10 +291,163 @@ def fetch_all_bbc_fixtures(season, verbose=False):
             "status": e.get("status", ""),
             "score": score,
             "channels": [],
+            "goals": parse_goals(e) if e.get("status") == "PostEvent" else None,
+            "assists_known": False,
+            # Only needed to look up assists; removed before writing.
+            "_urn": e.get("urn"),
+            "_match_page": e.get("onwardJourneyLink"),
         })
 
     fixtures.sort(key=lambda f: f["kickoff_utc"])
     return fixtures, warnings
+
+
+# --- Stage 1b: assists ---------------------------------------------------------
+
+_ASSIST_RE = re.compile(r"^(.*?)\s*\(([^()]*)\)$")
+
+
+def fetch_assists(match_page, event_urn):
+    """Returns {("home"|"away", minute): player} for one game."""
+    query = urllib.parse.urlencode({
+        "assetId": match_page.rstrip("/").split("/")[-1],
+        "sportDataEventUrn": event_urn,
+        "sportDiscipline": "football",
+    })
+    data = json.loads(fetch(f"{BBC_CONTAINERS}/live-header?{query}", USER_AGENT_API))
+    groups = data["sportDataEvent"].get("groupedActions") or []
+
+    assists = {}
+    for group in groups:
+        if group["groupName"]["fullName"] != "Assists":
+            continue
+        for side in ("home", "away"):
+            # e.g. "N. Raskin (32')" or "B. Bouanani (19', 55')"
+            for text in group.get(f"{side}TeamActions") or []:
+                m = _ASSIST_RE.match(text)
+                if not m:
+                    continue
+                for minute in m.group(2).split(","):
+                    assists[(side, minute.strip())] = m.group(1)
+    return assists
+
+
+def add_assists(fixtures, old_data, verbose=False):
+    """Fill in each goal's assist, reusing already-saved ones for older games."""
+    old_by_id = {f["id"]: f for f in (old_data or {}).get("fixtures", [])}
+    now = datetime.now(ZoneInfo("UTC"))
+
+    for fx in fixtures:
+        urn = fx.pop("_urn")
+        match_page = fx.pop("_match_page")
+        goals = fx["goals"]
+        if not goals or not (goals["home"] or goals["away"]):
+            continue
+
+        old = old_by_id.get(fx["id"], {})
+        saved = None
+        if old.get("assists_known"):
+            saved = {
+                (side, g["minute"]): g["assist"]
+                for side in ("home", "away")
+                for g in old["goals"][side]
+            }
+        kickoff = datetime.fromisoformat(fx["kickoff_utc"].replace("Z", "+00:00"))
+
+        assists = saved
+        if match_page and urn and (saved is None or now - kickoff < ASSIST_RECHECK):
+            try:
+                assists = fetch_assists(match_page, urn)
+            except Exception as e:
+                # Not fatal: the goals still show, and the next run tries again.
+                print(f"WARNING: assists fetch failed for {fx['opponent']}: {e}", file=sys.stderr)
+            time.sleep(0.3)
+
+        if assists is None:
+            continue
+        fx["assists_known"] = True
+        for side in ("home", "away"):
+            for g in goals[side]:
+                if g["type"] != "Own Goal":
+                    g["assist"] = assists.get((side, g["minute"]))
+
+    if verbose:
+        known = sum(1 for f in fixtures if f["assists_known"])
+        print(f"  assists known for {known} games.", file=sys.stderr)
+
+
+# --- Stage 1c: league table and top scorers --------------------------------------
+
+def fetch_table():
+    """Returns [{"name": stage, "rows": [...]}], one entry unless the league has split."""
+    query = urllib.parse.urlencode({"tournamentOrTeamUrn": BBC_LEAGUE_URN})
+    data = json.loads(fetch(f"{BBC_CONTAINERS}/football-table?{query}", USER_AGENT_API))
+    groups = []
+    for stage in data["tournaments"][0]["stages"]:
+        for rnd in stage["rounds"]:
+            rows = [
+                {
+                    "rank": p["rank"],
+                    "team": p["shortName"],
+                    "played": p["matchesPlayed"],
+                    "won": p["wins"],
+                    "drawn": p["draws"],
+                    "lost": p["losses"],
+                    "goals_for": p["goalsScoredFor"],
+                    "goals_against": p["goalsScoredAgainst"],
+                    "goal_difference": p["goalDifference"],
+                    "points": p["points"],
+                }
+                for p in rnd["participants"]
+            ]
+            if rows:
+                groups.append({"name": rnd.get("name") or stage.get("name") or "", "rows": rows})
+    if not groups:
+        raise ValueError("no teams in league table")
+    return groups
+
+
+def fetch_scorers():
+    query = urllib.parse.urlencode({"urn": BBC_LEAGUE_URN})
+    data = json.loads(fetch(f"{BBC_CONTAINERS}/football-top-scorers?{query}", USER_AGENT_API))
+    return [
+        {
+            "rank": p["rank"],
+            "player": p["fullName"],
+            "team": p["teamsSummary"]["shortNames"],
+            "goals": p["goals"],
+            "assists": p["assists"],
+            "played": p["played"],
+        }
+        for p in data["topScorers"]
+    ]
+
+
+def update_league(dry_run=False):
+    """Refresh data/league.json. A part that fails to fetch keeps its old data."""
+    try:
+        old = json.loads(LEAGUE_PATH.read_text())
+    except (OSError, ValueError):
+        old = {}
+
+    new = {"table": old.get("table", []), "scorers": old.get("scorers", [])}
+    for key, fetcher in (("table", fetch_table), ("scorers", fetch_scorers)):
+        try:
+            new[key] = fetcher()
+        except Exception as e:
+            print(f"WARNING: league {key} fetch failed: {e}", file=sys.stderr)
+
+    if all(new[key] == old.get(key, []) for key in new):
+        print("No change in league data; leaving file untouched.")
+        return
+    new["generated_at"] = datetime.now(ZoneInfo("UTC")).isoformat().replace("+00:00", "Z")
+    text = json.dumps(new, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    if dry_run:
+        print(text)
+        return
+    LEAGUE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    LEAGUE_PATH.write_text(text)
+    print(f"Wrote league table and {len(new['scorers'])} scorers to {LEAGUE_PATH}")
 
 
 # --- Stage 2: TV channels -----------------------------------------------------
@@ -468,6 +658,12 @@ def main():
     print(f"Fetching BBC fixtures for {season_label(args.season)}...", file=sys.stderr)
     bbc_fixtures, warnings = fetch_all_bbc_fixtures(args.season, verbose=args.verbose)
     print(f"  {len(bbc_fixtures)} first-team fixtures found.", file=sys.stderr)
+
+    print("Fetching assists...", file=sys.stderr)
+    add_assists(bbc_fixtures, load_existing(), verbose=args.verbose)
+
+    print("Fetching league table and top scorers...", file=sys.stderr)
+    update_league(dry_run=args.dry_run)
 
     print("Fetching TV channel listings...", file=sys.stderr)
     tv_source_ok = True

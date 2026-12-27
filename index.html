@@ -18,8 +18,18 @@
 </head>
 <body>
 <header class="app-header">
-  <h1>Rangers Fixtures</h1>
-  <p id="updated-at" class="updated-at">Loading…</p>
+  <div class="app-title">
+    <h1 id="view-title">Rangers Fixtures</h1>
+    <p id="updated-at" class="updated-at">Loading…</p>
+  </div>
+  <button id="menu-button" class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="menu" class="menu" hidden>
+    <a href="#fixtures">Fixtures</a>
+    <a href="#table">League table</a>
+    <a href="#scorers">Top scorers</a>
+  </nav>
 </header>
 
 <main id="app">
@@ -31,7 +41,7 @@
 </noscript>
 
 <footer class="app-footer">
-  <p>Fixtures: BBC Sport &middot; TV channels: live-footballontv.com</p>
+  <p>Fixtures, goals and tables: BBC Sport &middot; TV channels: live-footballontv.com</p>
 </footer>
 
 <script src="app.js"></script>
