@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fetch Glasgow Rangers FC fixtures for a calendar year from BBC Sport, merge in
+Fetch Glasgow Rangers FC fixtures for a season (July-June) from BBC Sport, merge in
 UK TV channel info from live-footballontv.com, and write data/fixtures.json.
 
 Data sources (both scraped, not official APIs -- see README for risk notes):
@@ -12,7 +12,9 @@ Data sources (both scraped, not official APIs -- see README for risk notes):
 Standard library only. No pip installs required.
 
 Usage:
-    python3 scripts/update_fixtures.py [--year YYYY] [--dry-run] [--verbose] [--force]
+    python3 scripts/update_fixtures.py [--season YYYY] [--dry-run] [--verbose] [--force]
+
+--season is the year the season starts in, e.g. 2026 for 2026/27.
 """
 import argparse
 import calendar
@@ -41,6 +43,8 @@ BBC_API = "https://web-cdn.api.bbci.co.uk/wc-poll-data/container/sport-data-scor
 TV_URL = "https://www.live-footballontv.com/rangers-on-tv.html"
 
 UK_TZ = ZoneInfo("Europe/London")
+
+SEASON_START_MONTH = 7  # July, so pre-season friendlies are included
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "fixtures.json"
 
@@ -172,10 +176,28 @@ def is_rangers_first_team(name):
     return n == "rangers"
 
 
-def fetch_all_bbc_fixtures(year, verbose=False):
+def season_for(d):
+    """Return the year in which the season containing date `d` started."""
+    return d.year if d.month >= SEASON_START_MONTH else d.year - 1
+
+
+def season_label(season):
+    """2026 -> '2026/27'."""
+    return f"{season}/{(season + 1) % 100:02d}"
+
+
+def season_months(season):
+    """The 12 (year, month) pairs of a season, July to June."""
+    return [
+        (season if m >= SEASON_START_MONTH else season + 1, m)
+        for m in [*range(SEASON_START_MONTH, 13), *range(1, SEASON_START_MONTH)]
+    ]
+
+
+def fetch_all_bbc_fixtures(season, verbose=False):
     events_by_id = {}
     warnings = []
-    for month in range(1, 13):
+    for year, month in season_months(season):
         try:
             events = fetch_bbc_month(year, month, verbose=verbose)
         except Exception as e:
@@ -369,14 +391,28 @@ def fixtures_equal(a, b):
     return json.dumps(strip(a), sort_keys=True) == json.dumps(strip(b), sort_keys=True)
 
 
-def write_output(year, fixtures, warnings, tv_source_ok, dry_run=False, force=False):
+def write_output(season, fixtures, warnings, tv_source_ok, dry_run=False, force=False):
     old_data = load_existing()
 
     if len(fixtures) == 0:
         print("ERROR: zero fixtures parsed -- refusing to write empty data.", file=sys.stderr)
         sys.exit(1)
 
-    if old_data and not force:
+    # A new season legitimately starts with far fewer fixtures than the last one
+    # ended with, so only compare counts within a season. At the changeover,
+    # insist on a complete fetch instead.
+    same_season = bool(old_data) and old_data.get("season") == season_label(season)
+
+    if old_data and not same_season and not force:
+        if any(w.startswith("BBC fetch failed") for w in warnings):
+            print(
+                "ERROR: some months failed to fetch while switching season -- "
+                "keeping existing data. Re-run with --force to override.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+
+    if same_season and not force:
         old_count = len(old_data.get("fixtures", []))
         if old_count > 0 and len(fixtures) < 0.5 * old_count:
             print(
@@ -392,13 +428,13 @@ def write_output(year, fixtures, warnings, tv_source_ok, dry_run=False, force=Fa
 
     output = {
         "generated_at": datetime.now(ZoneInfo("UTC")).isoformat().replace("+00:00", "Z"),
-        "year": year,
+        "season": season_label(season),
         "source_warnings": warnings,
         "tv_source_ok": tv_source_ok,
         "fixtures": fixtures,
     }
 
-    if old_data and fixtures_equal(fixtures, old_data.get("fixtures", [])):
+    if same_season and fixtures_equal(fixtures, old_data.get("fixtures", [])):
         print("No change in fixtures data; leaving file untouched.")
         if dry_run:
             print(json.dumps(output, indent=2, ensure_ascii=False, sort_keys=True))
@@ -420,14 +456,17 @@ def write_output(year, fixtures, warnings, tv_source_ok, dry_run=False, force=Fa
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--year", type=int, default=date.today().year)
+    parser.add_argument(
+        "--season", type=int, default=season_for(datetime.now(UK_TZ).date()),
+        help="year the season starts in, e.g. 2026 for 2026/27 (default: current season)",
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
-    print(f"Fetching BBC fixtures for {args.year}...", file=sys.stderr)
-    bbc_fixtures, warnings = fetch_all_bbc_fixtures(args.year, verbose=args.verbose)
+    print(f"Fetching BBC fixtures for {season_label(args.season)}...", file=sys.stderr)
+    bbc_fixtures, warnings = fetch_all_bbc_fixtures(args.season, verbose=args.verbose)
     print(f"  {len(bbc_fixtures)} first-team fixtures found.", file=sys.stderr)
 
     print("Fetching TV channel listings...", file=sys.stderr)
@@ -447,7 +486,7 @@ def main():
     print(f"  {matched} fixtures matched to a TV channel.", file=sys.stderr)
 
     write_output(
-        args.year, bbc_fixtures, warnings, tv_source_ok,
+        args.season, bbc_fixtures, warnings, tv_source_ok,
         dry_run=args.dry_run, force=args.force,
     )
 

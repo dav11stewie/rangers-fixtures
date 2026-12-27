@@ -1,7 +1,7 @@
 # Rangers Fixtures
 
 A free, self-updating web app showing every Glasgow Rangers FC fixture for the
-year, with UK TV channel info where known. Installs to your iPhone home
+season, with UK TV channel info where known. Installs to your iPhone home
 screen like a native app.
 
 - **Fixtures** come from BBC Sport (all competitions, whole season).
@@ -148,8 +148,9 @@ manifest.webmanifest / sw.js       -- makes it installable + offline-capable
 ```
 
 `update_fixtures.py`:
-1. Pulls every Rangers first-team fixture for the year from BBC Sport's
-   fixtures JSON endpoint (12 requests, one per month).
+1. Pulls every Rangers first-team fixture for the season (July to June)
+   from BBC Sport's fixtures JSON endpoint (12 requests, one per month). It
+   moves on to the new season by itself each 1 July, once games are listed.
 2. Pulls current UK TV channel listings from live-footballontv.com.
 3. Matches them up by date + opponent name (handling spelling differences
    like "St. Mirren" vs "St Mirren", or accented names like "Białystok").
