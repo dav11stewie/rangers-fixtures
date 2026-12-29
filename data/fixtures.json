@@ -1097,11 +1097,7 @@
     {
       "assists_known": false,
       "away": "Celtic",
-      "channels": [
-        "Sky Sports Main Event",
-        "Sky Sports Football",
-        "Sky Sports Ultra HDR"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "Rangers",
@@ -1117,11 +1113,7 @@
     {
       "assists_known": false,
       "away": "Rangers",
-      "channels": [
-        "Sky Sports Main Event",
-        "Sky Sports Football",
-        "Sky Sports Ultra HDR"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "Dundee United",
@@ -1137,9 +1129,7 @@
     {
       "assists_known": false,
       "away": "Rangers",
-      "channels": [
-        "Sky Sports Football"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "St. Johnstone",
@@ -1155,9 +1145,7 @@
     {
       "assists_known": false,
       "away": "Rangers",
-      "channels": [
-        "Premier Sports 1"
-      ],
+      "channels": [],
       "competition": "Scottish Cup",
       "goals": null,
       "home": "Ross County",
@@ -1189,9 +1177,7 @@
     {
       "assists_known": false,
       "away": "Rangers",
-      "channels": [
-        "Sky Sports Football"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "Aberdeen",
@@ -1333,7 +1319,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-12-27T15:14:31.166382Z",
+  "generated_at": "2026-12-29T02:30:29.056896Z",
   "season": "2026/27",
   "source_warnings": [],
   "tv_source_ok": true
