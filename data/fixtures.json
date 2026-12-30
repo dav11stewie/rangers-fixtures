@@ -1081,7 +1081,9 @@
     {
       "assists_known": false,
       "away": "Dundee",
-      "channels": [],
+      "channels": [
+        "RangersTV"
+      ],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "Rangers",
@@ -1333,7 +1335,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-12-29T15:11:03.800553Z",
+  "generated_at": "2026-12-30T00:47:43.417564Z",
   "season": "2026/27",
   "source_warnings": [],
   "tv_source_ok": true
