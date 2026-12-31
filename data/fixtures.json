@@ -1079,31 +1079,47 @@
       "time_tbc": false
     },
     {
-      "assists_known": false,
+      "assists_known": true,
       "away": "Dundee",
-      "channels": [
-        "RangersTV"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
-      "goals": null,
+      "goals": {
+        "away": [],
+        "home": [
+          {
+            "assist": null,
+            "minute": "15'",
+            "player": "Kim Min-Su",
+            "type": "Goal"
+          },
+          {
+            "assist": "D. Gassama",
+            "minute": "28'",
+            "player": "Kim Min-Su",
+            "type": "Goal"
+          },
+          {
+            "assist": "B. Miovski",
+            "minute": "71'",
+            "player": "J. Penrice",
+            "type": "Goal"
+          }
+        ]
+      },
       "home": "Rangers",
       "id": "s-2sunh9p9st2u5rc88um9jh444",
       "is_home": true,
       "kickoff_utc": "2026-12-30T19:45:00Z",
       "opponent": "Dundee",
-      "score": null,
+      "score": "3-0",
       "stage": "1st Phase",
-      "status": "PreEvent",
+      "status": "PostEvent",
       "time_tbc": false
     },
     {
       "assists_known": false,
       "away": "Celtic",
-      "channels": [
-        "Sky Sports Main Event",
-        "Sky Sports Football",
-        "Sky Sports Ultra HDR"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "Rangers",
@@ -1119,11 +1135,7 @@
     {
       "assists_known": false,
       "away": "Rangers",
-      "channels": [
-        "Sky Sports Main Event",
-        "Sky Sports Football",
-        "Sky Sports Ultra HDR"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "Dundee United",
@@ -1139,9 +1151,7 @@
     {
       "assists_known": false,
       "away": "Rangers",
-      "channels": [
-        "Sky Sports Football"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "St. Johnstone",
@@ -1157,9 +1167,7 @@
     {
       "assists_known": false,
       "away": "Rangers",
-      "channels": [
-        "Premier Sports 1"
-      ],
+      "channels": [],
       "competition": "Scottish Cup",
       "goals": null,
       "home": "Ross County",
@@ -1191,9 +1199,7 @@
     {
       "assists_known": false,
       "away": "Rangers",
-      "channels": [
-        "Sky Sports Football"
-      ],
+      "channels": [],
       "competition": "Scottish Premiership",
       "goals": null,
       "home": "Aberdeen",
@@ -1335,7 +1341,7 @@
       "time_tbc": false
     }
   ],
-  "generated_at": "2026-12-30T00:47:43.417564Z",
+  "generated_at": "2026-12-31T00:30:13.254462Z",
   "season": "2026/27",
   "source_warnings": [],
   "tv_source_ok": true

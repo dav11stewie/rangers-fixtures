@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-27T15:14:31.031909Z",
+  "generated_at": "2026-12-31T00:30:12.532036Z",
   "scorers": [
     {
       "assists": 6,
-      "goals": 13,
-      "played": 19,
+      "goals": 15,
+      "played": 20,
       "player": "C. Durán",
       "rank": 1,
       "team": "Celtic"
@@ -12,7 +12,7 @@
     {
       "assists": 4,
       "goals": 12,
-      "played": 18,
+      "played": 19,
       "player": "R. Naderi",
       "rank": 2,
       "team": "Rangers"
@@ -20,39 +20,39 @@
     {
       "assists": 5,
       "goals": 11,
-      "played": 19,
+      "played": 20,
       "player": "Cláudio Braga",
       "rank": 3,
       "team": "Hearts"
     },
     {
+      "assists": 3,
+      "goals": 9,
+      "played": 21,
+      "player": "K. Nisbet",
+      "rank": 4,
+      "team": "Aberdeen"
+    },
+    {
       "assists": 1,
       "goals": 9,
-      "played": 15,
+      "played": 16,
       "player": "J. Murrell",
       "rank": 4,
       "team": "Falkirk"
     },
     {
-      "assists": 3,
-      "goals": 8,
-      "played": 20,
-      "player": "K. Nisbet",
-      "rank": 5,
-      "team": "Aberdeen"
-    },
-    {
       "assists": 1,
       "goals": 8,
-      "played": 20,
+      "played": 21,
       "player": "G. Kiltie",
-      "rank": 5,
+      "rank": 6,
       "team": "Kilmarnock"
     },
     {
       "assists": 0,
       "goals": 7,
-      "played": 13,
+      "played": 14,
       "player": "J. Campbell",
       "rank": 7,
       "team": "St. Johnstone"
@@ -60,7 +60,7 @@
     {
       "assists": 5,
       "goals": 6,
-      "played": 15,
+      "played": 16,
       "player": "B. Nygren",
       "rank": 8,
       "team": "Celtic"
@@ -68,7 +68,7 @@
     {
       "assists": 1,
       "goals": 6,
-      "played": 17,
+      "played": 18,
       "player": "J. Fowler",
       "rank": 8,
       "team": "St. Johnstone"
@@ -76,7 +76,7 @@
     {
       "assists": 0,
       "goals": 6,
-      "played": 16,
+      "played": 17,
       "player": "O. Elding",
       "rank": 8,
       "team": "Hibernian"
@@ -84,7 +84,7 @@
     {
       "assists": 0,
       "goals": 6,
-      "played": 18,
+      "played": 19,
       "player": "Z. Sapsford",
       "rank": 8,
       "team": "Dundee Utd"
@@ -100,10 +100,26 @@
     {
       "assists": 4,
       "goals": 5,
-      "played": 19,
+      "played": 20,
       "player": "S. Kerjota",
       "rank": 12,
       "team": "Hearts"
+    },
+    {
+      "assists": 2,
+      "goals": 5,
+      "played": 20,
+      "player": "L. Fadinger",
+      "rank": 12,
+      "team": "Motherwell"
+    },
+    {
+      "assists": 2,
+      "goals": 5,
+      "played": 20,
+      "player": "J. Hugill",
+      "rank": 12,
+      "team": "Kilmarnock"
     },
     {
       "assists": 1,
@@ -116,10 +132,18 @@
     {
       "assists": 1,
       "goals": 5,
-      "played": 11,
+      "played": 12,
       "player": "P. Kaboré",
       "rank": 12,
       "team": "Hearts"
+    },
+    {
+      "assists": 1,
+      "goals": 5,
+      "played": 18,
+      "player": "Kim Min-Su",
+      "rank": 12,
+      "team": "Rangers"
     },
     {
       "assists": 0,
@@ -132,17 +156,25 @@
     {
       "assists": 0,
       "goals": 5,
-      "played": 17,
+      "played": 18,
       "player": "J. Westley",
       "rank": 12,
       "team": "Dundee"
+    },
+    {
+      "assists": 4,
+      "goals": 4,
+      "played": 20,
+      "player": "J. Randall",
+      "rank": 21,
+      "team": "Dundee Utd"
     },
     {
       "assists": 3,
       "goals": 4,
       "played": 11,
       "player": "L. Cameron",
-      "rank": 18,
+      "rank": 21,
       "team": "Dundee Utd"
     },
     {
@@ -150,87 +182,63 @@
       "goals": 4,
       "played": 15,
       "player": "K. Phillips",
-      "rank": 18,
+      "rank": 21,
       "team": "St. Mirren"
-    },
-    {
-      "assists": 3,
-      "goals": 4,
-      "played": 19,
-      "player": "J. Randall",
-      "rank": 18,
-      "team": "Dundee Utd"
     },
     {
       "assists": 2,
       "goals": 4,
-      "played": 15,
+      "played": 16,
       "player": "K. Fotheringham",
-      "rank": 18,
+      "rank": 21,
       "team": "St. Johnstone"
     },
     {
-      "assists": 2,
-      "goals": 4,
-      "played": 19,
-      "player": "L. Fadinger",
-      "rank": 18,
-      "team": "Motherwell"
-    },
-    {
       "assists": 1,
       "goals": 4,
-      "played": 14,
+      "played": 15,
       "player": "A. Lowry",
-      "rank": 18,
+      "rank": 21,
       "team": "Motherwell"
     },
     {
       "assists": 1,
       "goals": 4,
-      "played": 20,
+      "played": 21,
       "player": "E. Sule",
-      "rank": 18,
+      "rank": 21,
       "team": "St. Mirren"
     },
     {
       "assists": 1,
       "goals": 4,
-      "played": 17,
+      "played": 16,
+      "player": "M. Boyle",
+      "rank": 21,
+      "team": "Hibernian"
+    },
+    {
+      "assists": 1,
+      "goals": 4,
+      "played": 18,
       "player": "N. Raskin",
-      "rank": 18,
+      "rank": 21,
       "team": "Rangers"
     },
     {
       "assists": 1,
       "goals": 4,
-      "played": 17,
+      "played": 18,
       "player": "L. Scales",
-      "rank": 18,
+      "rank": 21,
       "team": "Celtic"
     },
     {
       "assists": 0,
       "goals": 4,
-      "played": 18,
+      "played": 19,
       "player": "B. Fink",
-      "rank": 18,
-      "team": "Dundee"
-    },
-    {
-      "assists": 0,
-      "goals": 4,
-      "played": 15,
-      "player": "M. Boyle",
-      "rank": 18,
-      "team": "Hibernian"
-    },
-    {
-      "assists": 0,
-      "goals": 4,
-      "played": 15,
-      "player": "A. Hay",
-      "rank": 18,
+      "rank": 21,
       "team": "Dundee"
     },
     {
@@ -238,8 +246,16 @@
       "goals": 4,
       "played": 18,
       "player": "T. John-Jules",
-      "rank": 18,
+      "rank": 21,
       "team": "Kilmarnock"
+    },
+    {
+      "assists": 0,
+      "goals": 4,
+      "played": 16,
+      "player": "A. Hay",
+      "rank": 21,
+      "team": "Dundee"
     }
   ],
   "table": [
@@ -248,47 +264,47 @@
       "rows": [
         {
           "drawn": 3,
-          "goal_difference": 25,
+          "goal_difference": 28,
           "goals_against": 16,
-          "goals_for": 41,
+          "goals_for": 44,
           "lost": 1,
-          "played": 19,
-          "points": 48,
+          "played": 20,
+          "points": 51,
           "rank": 1,
           "team": "Rangers",
+          "won": 16
+        },
+        {
+          "drawn": 2,
+          "goal_difference": 29,
+          "goals_against": 18,
+          "goals_for": 47,
+          "lost": 3,
+          "played": 20,
+          "points": 47,
+          "rank": 2,
+          "team": "Celtic",
           "won": 15
         },
         {
-          "drawn": 2,
-          "goal_difference": 28,
-          "goals_against": 17,
-          "goals_for": 45,
-          "lost": 3,
-          "played": 19,
-          "points": 44,
-          "rank": 2,
-          "team": "Celtic",
-          "won": 14
-        },
-        {
-          "drawn": 2,
+          "drawn": 3,
           "goal_difference": 23,
           "goals_against": 28,
           "goals_for": 51,
           "lost": 5,
-          "played": 19,
-          "points": 38,
+          "played": 20,
+          "points": 39,
           "rank": 3,
           "team": "Hearts",
           "won": 12
         },
         {
           "drawn": 5,
-          "goal_difference": -3,
-          "goals_against": 30,
-          "goals_for": 27,
-          "lost": 6,
-          "played": 19,
+          "goal_difference": -4,
+          "goals_against": 32,
+          "goals_for": 28,
+          "lost": 7,
+          "played": 20,
           "points": 29,
           "rank": 4,
           "team": "Dundee Utd",
@@ -296,11 +312,11 @@
         },
         {
           "drawn": 6,
-          "goal_difference": 4,
-          "goals_against": 22,
-          "goals_for": 26,
-          "lost": 7,
-          "played": 20,
+          "goal_difference": 3,
+          "goals_against": 24,
+          "goals_for": 27,
+          "lost": 8,
+          "played": 21,
           "points": 27,
           "rank": 5,
           "team": "Falkirk",
@@ -308,87 +324,87 @@
         },
         {
           "drawn": 2,
-          "goal_difference": -12,
-          "goals_against": 37,
+          "goal_difference": -15,
+          "goals_against": 40,
           "goals_for": 25,
-          "lost": 11,
-          "played": 20,
+          "lost": 12,
+          "played": 21,
           "points": 23,
           "rank": 6,
           "team": "Dundee",
           "won": 7
         },
         {
-          "drawn": 6,
+          "drawn": 7,
           "goal_difference": -6,
-          "goals_against": 29,
-          "goals_for": 23,
+          "goals_against": 30,
+          "goals_for": 24,
           "lost": 9,
-          "played": 20,
-          "points": 21,
+          "played": 21,
+          "points": 22,
           "rank": 7,
           "team": "Motherwell",
           "won": 5
         },
         {
-          "drawn": 6,
+          "drawn": 7,
           "goal_difference": -7,
           "goals_against": 38,
           "goals_for": 31,
           "lost": 8,
-          "played": 19,
-          "points": 21,
+          "played": 20,
+          "points": 22,
           "rank": 8,
           "team": "St. Johnstone",
           "won": 5
         },
         {
-          "drawn": 3,
+          "drawn": 4,
           "goal_difference": -9,
-          "goals_against": 34,
-          "goals_for": 25,
+          "goals_against": 35,
+          "goals_for": 26,
           "lost": 11,
-          "played": 20,
-          "points": 21,
+          "played": 21,
+          "points": 22,
           "rank": 9,
           "team": "Aberdeen",
           "won": 6
         },
         {
           "drawn": 3,
-          "goal_difference": -17,
-          "goals_against": 41,
-          "goals_for": 24,
+          "goal_difference": -8,
+          "goals_against": 31,
+          "goals_for": 23,
           "lost": 11,
           "played": 20,
           "points": 21,
           "rank": 10,
-          "team": "St. Mirren",
+          "team": "Hibernian",
           "won": 6
         },
         {
           "drawn": 3,
-          "goal_difference": -9,
-          "goals_against": 31,
-          "goals_for": 22,
-          "lost": 11,
-          "played": 19,
-          "points": 18,
+          "goal_difference": -16,
+          "goals_against": 43,
+          "goals_for": 27,
+          "lost": 12,
+          "played": 21,
+          "points": 21,
           "rank": 11,
-          "team": "Hibernian",
-          "won": 5
+          "team": "Kilmarnock",
+          "won": 6
         },
         {
           "drawn": 3,
-          "goal_difference": -17,
+          "goal_difference": -18,
           "goals_against": 42,
-          "goals_for": 25,
+          "goals_for": 24,
           "lost": 12,
-          "played": 20,
-          "points": 18,
+          "played": 21,
+          "points": 21,
           "rank": 12,
-          "team": "Kilmarnock",
-          "won": 5
+          "team": "St. Mirren",
+          "won": 6
         }
       ]
     }
