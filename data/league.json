@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:30:12.532036Z",
+  "generated_at": "2027-01-02T13:52:39.531427Z",
   "scorers": [
     {
       "assists": 6,
@@ -299,13 +299,13 @@
           "won": 12
         },
         {
-          "drawn": 5,
+          "drawn": 6,
           "goal_difference": -4,
-          "goals_against": 32,
-          "goals_for": 28,
+          "goals_against": 33,
+          "goals_for": 29,
           "lost": 7,
-          "played": 20,
-          "points": 29,
+          "played": 21,
+          "points": 30,
           "rank": 4,
           "team": "Dundee Utd",
           "won": 8
@@ -323,13 +323,13 @@
           "won": 7
         },
         {
-          "drawn": 2,
+          "drawn": 3,
           "goal_difference": -15,
-          "goals_against": 40,
-          "goals_for": 25,
+          "goals_against": 41,
+          "goals_for": 26,
           "lost": 12,
-          "played": 21,
-          "points": 23,
+          "played": 22,
+          "points": 24,
           "rank": 6,
           "team": "Dundee",
           "won": 7
